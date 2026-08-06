@@ -147,6 +147,10 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# Django project runtime files
+/staticfiles/
+/media/
+
 # Environments
 .env
 .envrc

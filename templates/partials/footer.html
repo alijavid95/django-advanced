@@ -1,0 +1,35 @@
+<footer class="site-footer mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-bag-check-fill me-1"></i>ShopSphere</h5>
+        <p class="text-muted small">A modern e-commerce demo store built with Django — showcasing clean
+          architecture, a session-based cart, and a full checkout flow.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3">Shop</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'catalog:product_list' %}">All Products</a></li>
+          {% for category in nav_categories %}
+            <li><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3">Account</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+          <li><a href="{% url 'accounts:signup' %}">Sign up</a></li>
+          <li><a href="{% url 'orders:history' %}">My Orders</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-semibold mb-3">About this project</h6>
+        <p class="text-muted small">Built as a learning project with Django, PostgreSQL, and Docker.
+          <a href="https://github.com" target="_blank" rel="noopener">View the source on GitHub</a>.</p>
+      </div>
+    </div>
+    <hr class="border-secondary">
+    <p class="text-muted small mb-0 text-center">&copy; {% now "Y" %} ShopSphere. Built for educational purposes.</p>
+  </div>
+</footer>

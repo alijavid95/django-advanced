@@ -1,0 +1,71 @@
+from django.test import TestCase
+from django.urls import reverse
+
+from .models import Category, Product
+
+
+class ProductModelTests(TestCase):
+    def setUp(self):
+        self.category = Category.objects.create(name="Audio")
+
+    def test_slug_is_generated_from_name(self):
+        product = Product.objects.create(
+            category=self.category, name="Wireless Headphones", description="...", price=100
+        )
+        self.assertEqual(product.slug, "wireless-headphones")
+
+    def test_duplicate_names_get_unique_slugs(self):
+        Product.objects.create(category=self.category, name="Speaker", description="...", price=50)
+        second = Product.objects.create(category=self.category, name="Speaker", description="...", price=60)
+        self.assertEqual(second.slug, "speaker-2")
+
+    def test_current_price_uses_discount_when_lower(self):
+        product = Product.objects.create(
+            category=self.category, name="Headset", description="...", price=100, discount_price=80
+        )
+        self.assertTrue(product.is_on_sale)
+        self.assertEqual(product.current_price, 80)
+
+    def test_current_price_ignores_discount_when_not_lower(self):
+        product = Product.objects.create(
+            category=self.category, name="Mic", description="...", price=100, discount_price=120
+        )
+        self.assertFalse(product.is_on_sale)
+        self.assertEqual(product.current_price, 100)
+
+
+class ProductViewTests(TestCase):
+    def setUp(self):
+        self.category = Category.objects.create(name="Computing")
+        self.product = Product.objects.create(
+            category=self.category, name="Keyboard", description="...", price=50, stock=5
+        )
+        self.inactive_product = Product.objects.create(
+            category=self.category,
+            name="Retired Mouse",
+            description="...",
+            price=20,
+            stock=5,
+            is_active=False,
+        )
+
+    def test_product_list_shows_only_active_products(self):
+        response = self.client.get(reverse("catalog:product_list"))
+        self.assertContains(response, "Keyboard")
+        self.assertNotContains(response, "Retired Mouse")
+
+    def test_product_detail_page(self):
+        response = self.client.get(self.product.get_absolute_url())
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Keyboard")
+
+    def test_inactive_product_returns_404(self):
+        response = self.client.get(self.inactive_product.get_absolute_url())
+        self.assertEqual(response.status_code, 404)
+
+    def test_search_filters_by_name(self):
+        response = self.client.get(reverse("catalog:product_list"), {"q": "Keyboard"})
+        self.assertContains(response, "Keyboard")
+
+        response = self.client.get(reverse("catalog:product_list"), {"q": "Nonexistent"})
+        self.assertNotContains(response, "Keyboard")

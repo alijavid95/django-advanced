@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load humanize crispy_forms_tags %}
+
+{% block title %}{{ product.name }} · ShopSphere{% endblock %}
+{% block meta_description %}{{ product.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-5">
+  <div class="col-md-6">
+    {% with image=product.primary_image %}
+      {% if image %}
+        <img src="{{ image.image.url }}" class="img-fluid rounded shadow-sm product-detail__img" alt="{{ image.alt_text|default:product.name }}">
+      {% else %}
+        <div class="product-card__placeholder product-detail__img rounded">No image available</div>
+      {% endif %}
+    {% endwith %}
+    {% if product.images.count > 1 %}
+      <div class="d-flex gap-2 mt-3 flex-wrap">
+        {% for image in product.images.all %}
+          <img src="{{ image.image.url }}" class="rounded border thumb" alt="{{ image.alt_text }}">
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-6">
+    <p class="text-uppercase text-muted small mb-1">{{ product.category.name }}</p>
+    <h1 class="h2 mb-2">{{ product.name }}</h1>
+
+    <div class="mb-3">
+      {% if product.average_rating %}
+        <span class="text-warning">★★★★★</span>
+        <span class="text-muted">{{ product.average_rating }} ({{ product.review_count }} review{{ product.review_count|pluralize }})</span>
+      {% else %}
+        <span class="text-muted">No reviews yet</span>
+      {% endif %}
+    </div>
+
+    <div class="mb-4">
+      {% if product.is_on_sale %}
+        <span class="fs-3 fw-bold text-danger">${{ product.current_price|intcomma }}</span>
+        <span class="fs-6 text-muted text-decoration-line-through ms-2">${{ product.price|intcomma }}</span>
+        <span class="badge text-bg-danger ms-2">Save {{ product.discount_percent }}%</span>
+      {% else %}
+        <span class="fs-3 fw-bold">${{ product.price|intcomma }}</span>
+      {% endif %}
+    </div>
+
+    <p class="mb-4">{{ product.description|linebreaks }}</p>
+
+    {% if product.in_stock %}
+      <p class="text-success mb-3"><i class="bi bi-check-circle"></i> In stock ({{ product.stock }} available)</p>
+      <form action="{% url 'cart:add' product.id %}" method="post" class="d-flex gap-2 align-items-center">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="max-width: 100px;">
+        <button type="submit" class="btn btn-primary flex-grow-1">Add to Cart</button>
+      </form>
+    {% else %}
+      <p class="text-danger mb-3">Out of stock</p>
+      <button class="btn btn-secondary" disabled>Add to Cart</button>
+    {% endif %}
+  </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row">
+  <div class="col-lg-8">
+    <h2 class="h4 mb-4">Customer Reviews</h2>
+
+    {% if user.is_authenticated %}
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h3 class="h6">{% if user_review %}Update your review{% else %}Write a review{% endif %}</h3>
+          <form method="post" action="{% url 'catalog:submit_review' product.slug %}">
+            {% csrf_token %}
+            {{ review_form|crispy }}
+            <button type="submit" class="btn btn-outline-primary">{% if user_review %}Update{% else %}Submit{% endif %} review</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-muted"><a href="{% url 'accounts:login' %}?next={{ request.path }}">Log in</a> to write a review.</p>
+    {% endif %}
+
+    {% if user_review %}
+      <div class="border-bottom pb-3 mb-3">
+        <strong>{{ user_review.user.first_name|default:user_review.user.email }}</strong>
+        <span class="text-warning">{{ user_review.rating }}★</span>
+        <span class="badge text-bg-light">Your review</span>
+        <p class="mb-0 mt-1">{{ user_review.comment }}</p>
+      </div>
+    {% endif %}
+
+    {% for review in reviews %}
+      <div class="border-bottom pb-3 mb-3">
+        <strong>{{ review.user.first_name|default:review.user.email }}</strong>
+        <span class="text-warning">{{ review.rating }}★</span>
+        <p class="mb-0 mt-1">{{ review.comment }}</p>
+      </div>
+    {% empty %}
+      {% if not user_review %}<p class="text-muted">No reviews yet — be the first!</p>{% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% if related_products %}
+<hr class="my-5">
+<h2 class="h4 mb-4">You may also like</h2>
+<div class="row g-4">
+  {% for product in related_products %}
+    {% include "catalog/_product_card.html" %}
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

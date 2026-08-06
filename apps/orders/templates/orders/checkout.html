@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load humanize crispy_forms_tags %}
+
+{% block title %}Checkout · ShopSphere{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Checkout</h1>
+
+<div class="row g-5">
+  <div class="col-md-7">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form|crispy }}
+      <div class="alert alert-info small">
+        This is a demo store — no real payment is taken. Placing the order marks it as paid instantly.
+        See the README for how to plug in a real Stripe integration.
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Place Order</button>
+    </form>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 mb-3">Order Summary</h2>
+        {% for item in cart %}
+          <div class="d-flex justify-content-between small mb-2">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <span>${{ item.total_price|intcomma }}</span>
+          </div>
+        {% endfor %}
+        <hr>
+        <div class="d-flex justify-content-between fw-bold">
+          <span>Total</span>
+          <span>${{ cart.get_total_price|intcomma }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero rounded-4 mb-5 text-white">
+  <div class="row align-items-center g-4 p-4 p-md-5">
+    <div class="col-md-7">
+      <span class="badge bg-light text-dark mb-3">New Season Arrivals</span>
+      <h1 class="display-5 fw-bold mb-3">Gear up with ShopSphere.</h1>
+      <p class="lead mb-4">Curated audio, computing, and photography gear — hand-picked, honestly priced,
+        and shipped fast.</p>
+      <a href="{% url 'catalog:product_list' %}" class="btn btn-light btn-lg fw-semibold">Shop All Products</a>
+    </div>
+    <div class="col-md-5 text-center d-none d-md-block">
+      <i class="bi bi-bag-heart-fill hero-icon"></i>
+    </div>
+  </div>
+</section>
+
+{% if categories %}
+<section class="mb-5">
+  <div class="row g-3">
+    {% for category in categories %}
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{{ category.get_absolute_url }}" class="category-pill d-block text-center rounded-3 py-4 text-decoration-none">
+          <span class="fw-semibold">{{ category.name }}</span>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if featured_products %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Featured Products</h2>
+    <a href="{% url 'catalog:product_list' %}" class="small">View all &rarr;</a>
+  </div>
+  <div class="row g-4">
+    {% for product in featured_products %}
+      {% include "catalog/_product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if latest_products %}
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Newest Arrivals</h2>
+    <a href="{% url 'catalog:product_list' %}?sort=newest" class="small">View all &rarr;</a>
+  </div>
+  <div class="row g-4">
+    {% for product in latest_products %}
+      {% include "catalog/_product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

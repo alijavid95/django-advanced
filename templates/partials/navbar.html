@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top site-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">
+      <i class="bi bi-bag-check-fill me-1"></i>{{ SITE_NAME|default:"ShopSphere" }}
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{% url 'catalog:product_list' %}">Shop</a></li>
+        {% for category in nav_categories %}
+          <li class="nav-item"><a class="nav-link" href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>
+        {% endfor %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
+      </ul>
+
+      <form class="d-flex me-3" role="search" method="get" action="{% url 'catalog:product_list' %}">
+        <input class="form-control form-control-sm" type="search" name="q" placeholder="Search products…" value="{{ query }}">
+      </form>
+
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="{% url 'cart:detail' %}">
+            <i class="bi bi-cart3 fs-5"></i>
+            {% if cart|length > 0 %}
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">
+                {{ cart|length }}
+              </span>
+            {% endif %}
+          </a>
+        </li>
+        {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> {{ user.first_name|default:user.email }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">My Profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'orders:history' %}">My Orders</a></li>
+              {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin</a></li>{% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item">Log out</button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>
+          <li class="nav-item"><a class="btn btn-sm btn-primary ms-lg-2" href="{% url 'accounts:signup' %}">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

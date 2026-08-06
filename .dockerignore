@@ -1,0 +1,15 @@
+.venv
+venv
+__pycache__
+*.pyc
+.git
+.github
+.env
+db.sqlite3
+media
+staticfiles
+*.sqlite3
+.pytest_cache
+.mypy_cache
+.ruff_cache
+node_modules

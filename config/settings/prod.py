@@ -5,6 +5,10 @@ from .base import STORAGES, env
 
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 
+# No insecure fallback in production: fail fast at startup instead of
+# silently running with a guessable key.
+SECRET_KEY = env("DJANGO_SECRET_KEY")
+
 STORAGES = {
     **STORAGES,
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},

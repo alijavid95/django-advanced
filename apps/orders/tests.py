@@ -55,3 +55,27 @@ class CheckoutTests(TestCase):
         self.client.post(reverse("cart:remove", args=[self.product.id]))
         response = self.client.get(reverse("orders:checkout"))
         self.assertRedirects(response, reverse("cart:detail"))
+
+    def test_checkout_rejects_order_when_stock_drops_after_add_to_cart(self):
+        # Simulate another customer buying the stock down after this cart
+        # already reserved 2 units at add-to-cart time.
+        self.product.stock = 1
+        self.product.save(update_fields=["stock"])
+
+        response = self.client.post(
+            reverse("orders:checkout"),
+            {
+                "full_name": "Jane Buyer",
+                "email": "buyer@example.com",
+                "phone_number": "1234567890",
+                "address": "1 Market St",
+                "city": "Metropolis",
+                "postal_code": "00000",
+                "country": "Wonderland",
+            },
+        )
+        self.assertRedirects(response, reverse("cart:detail"))
+        self.assertFalse(Order.objects.filter(user=self.user).exists())
+
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 1)

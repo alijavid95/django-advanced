@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 
@@ -48,3 +49,17 @@ class LoginTests(TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertTrue(response.wsgi_request.user.is_authenticated)
+
+
+class PasswordResetTests(TestCase):
+    def test_requesting_reset_sends_email_for_known_address(self):
+        User.objects.create_user(email="reset@example.com", password="Sup3rSecret!23")
+        response = self.client.post(reverse("accounts:password_reset"), {"email": "reset@example.com"})
+        self.assertRedirects(response, reverse("accounts:password_reset_done"))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("reset@example.com", mail.outbox[0].to)
+
+    def test_requesting_reset_for_unknown_address_does_not_error(self):
+        response = self.client.post(reverse("accounts:password_reset"), {"email": "nobody@example.com"})
+        self.assertRedirects(response, reverse("accounts:password_reset_done"))
+        self.assertEqual(len(mail.outbox), 0)

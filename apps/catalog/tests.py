@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 
@@ -32,6 +33,13 @@ class ProductModelTests(TestCase):
         )
         self.assertFalse(product.is_on_sale)
         self.assertEqual(product.current_price, 100)
+
+    def test_discount_price_must_be_lower_than_price(self):
+        product = Product(
+            category=self.category, name="Overpriced Sale", description="...", price=100, discount_price=150
+        )
+        with self.assertRaises(ValidationError):
+            product.full_clean()
 
 
 class ProductViewTests(TestCase):

@@ -50,7 +50,7 @@ class Cart:
 
     def __iter__(self):
         product_ids = self.cart.keys()
-        products = Product.objects.filter(id__in=product_ids).with_related()
+        products = Product.objects.active().filter(id__in=product_ids).with_related()
         products_by_id = {str(p.id): p for p in products}
 
         for product_id, item in self.cart.items():
@@ -66,7 +66,10 @@ class Cart:
             }
 
     def __len__(self):
-        return sum(item["quantity"] for item in self.cart.values())
+        # Route through __iter__ rather than the raw session dict so a
+        # product that was deactivated after being added doesn't inflate
+        # the badge count shown in the navbar.
+        return sum(item["quantity"] for item in self)
 
     def get_total_price(self) -> Decimal:
         return sum((item["total_price"] for item in self), Decimal("0.00"))

@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
@@ -67,6 +68,12 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+    def clean(self):
+        if self.discount_price is not None and self.discount_price >= self.price:
+            raise ValidationError(
+                {"discount_price": "The discount price must be lower than the regular price."}
+            )
 
     def save(self, *args, **kwargs):
         if not self.slug:

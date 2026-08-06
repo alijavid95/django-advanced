@@ -1,56 +1,55 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.core.paginator import Paginator
 
 from .forms import ReviewForm
 from .models import Category, Product
 
+SORT_OPTIONS = {
+    "newest": "-created_at",
+    "price_asc": "price",
+    "price_desc": "-price",
+    "name": "name",
+}
 
-def product_list(request):
+
+def _product_listing(request, category=None):
+    """Shared filter/sort/paginate logic for the "all products" and
+    "products in category" pages, which only differ in one extra filter."""
     products = Product.objects.active().with_related()
+    if category is not None:
+        products = products.filter(category=category)
 
     query = request.GET.get("q", "").strip()
     if query:
         products = products.filter(Q(name__icontains=query) | Q(description__icontains=query))
 
     sort = request.GET.get("sort", "newest")
-    sort_map = {
-        "newest": "-created_at",
-        "price_asc": "price",
-        "price_desc": "-price",
-        "name": "name",
-    }
-    products = products.order_by(sort_map.get(sort, "-created_at"))
+    products = products.order_by(SORT_OPTIONS.get(sort, SORT_OPTIONS["newest"]))
 
-    paginator = Paginator(products, 12)
+    paginator = Paginator(products, settings.PRODUCTS_PER_PAGE)
     page_obj = paginator.get_page(request.GET.get("page"))
 
-    context = {
+    return {
         "page_obj": page_obj,
         "products": page_obj.object_list,
         "query": query,
         "sort": sort,
-        "category": None,
+        "category": category,
     }
+
+
+def product_list(request):
+    context = _product_listing(request)
     return render(request, "catalog/product_list.html", context)
 
 
 def category_detail(request, slug):
     category = get_object_or_404(Category, slug=slug)
-    products = Product.objects.active().with_related().filter(category=category).order_by("-created_at")
-
-    paginator = Paginator(products, 12)
-    page_obj = paginator.get_page(request.GET.get("page"))
-
-    context = {
-        "page_obj": page_obj,
-        "products": page_obj.object_list,
-        "category": category,
-        "query": "",
-        "sort": "newest",
-    }
+    context = _product_listing(request, category=category)
     return render(request, "catalog/product_list.html", context)
 
 

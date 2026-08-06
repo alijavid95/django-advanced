@@ -22,13 +22,15 @@
         <div class="product-card__placeholder product-detail__img rounded">No image available</div>
       {% endif %}
     {% endwith %}
-    {% if product.images.count > 1 %}
-      <div class="d-flex gap-2 mt-3 flex-wrap">
-        {% for image in product.images.all %}
-          <img src="{{ image.image.url }}" class="rounded border thumb" alt="{{ image.alt_text }}">
-        {% endfor %}
-      </div>
-    {% endif %}
+    {% with product_images=product.images.all %}
+      {% if product_images|length > 1 %}
+        <div class="d-flex gap-2 mt-3 flex-wrap">
+          {% for image in product_images %}
+            <img src="{{ image.image.url }}" class="rounded border thumb" alt="{{ image.alt_text }}">
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
   </div>
 
   <div class="col-md-6">

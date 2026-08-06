@@ -31,11 +31,19 @@ class ProductQuerySet(models.QuerySet):
     def active(self):
         return self.filter(is_active=True)
 
-    def in_stock(self):
-        return self.filter(stock__gt=0)
-
     def with_related(self):
-        return self.select_related("category").prefetch_related("images")
+        # Annotating avg/count here means average_rating and review_count
+        # below are free on any Product pulled through this queryset,
+        # instead of firing one aggregate query per product when rendering
+        # a grid of them (see the hasattr checks in those properties).
+        return (
+            self.select_related("category")
+            .prefetch_related("images")
+            .annotate(
+                avg_rating=models.Avg("reviews__rating"),
+                num_reviews=models.Count("reviews", distinct=True),
+            )
+        )
 
 
 class Product(models.Model):
@@ -111,16 +119,26 @@ class Product(models.Model):
 
     @property
     def average_rating(self):
+        if hasattr(self, "avg_rating"):
+            return round(self.avg_rating, 1) if self.avg_rating else 0
         result = self.reviews.aggregate(avg=models.Avg("rating"))["avg"]
         return round(result, 1) if result else 0
 
     @property
     def review_count(self):
+        if hasattr(self, "num_reviews"):
+            return self.num_reviews
         return self.reviews.count()
 
     @property
     def primary_image(self):
-        return self.images.filter(is_primary=True).first() or self.images.first()
+        # Use .all() rather than .filter(is_primary=True) so a prefetched
+        # "images" queryset is reused from cache instead of firing a fresh
+        # query per product — .filter() always bypasses prefetch_related.
+        images = list(self.images.all())
+        if not images:
+            return None
+        return next((image for image in images if image.is_primary), images[0])
 
 
 def product_image_path(instance, filename):

@@ -77,3 +77,20 @@ class ProductViewTests(TestCase):
 
         response = self.client.get(reverse("catalog:product_list"), {"q": "Nonexistent"})
         self.assertNotContains(response, "Keyboard")
+
+    def test_product_list_query_count_does_not_grow_with_product_count(self):
+        # Regression guard: primary_image/average_rating/review_count must
+        # read from prefetch_related/annotate rather than issuing one query
+        # per product, or this grid page turns into an N+1 as the catalog
+        # grows. Two extra products should not add two extra queries.
+        for i in range(2):
+            Product.objects.create(
+                category=self.category, name=f"Extra Product {i}", description="...", price=10, stock=1
+            )
+
+        # Prime the session so the count below reflects page-rendering
+        # queries only, not the one-time session-creation write.
+        self.client.get(reverse("catalog:product_list"))
+
+        with self.assertNumQueries(5):
+            self.client.get(reverse("catalog:product_list"))

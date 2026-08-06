@@ -127,9 +127,15 @@ def product_image_path(instance, filename):
     return f"products/{instance.product.slug}/{filename}"
 
 
+def validate_image_file_size(image):
+    max_size_mb = 5
+    if image.size > max_size_mb * 1024 * 1024:
+        raise ValidationError(f"Image file too large — the limit is {max_size_mb}MB.")
+
+
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
-    image = models.ImageField(upload_to=product_image_path)
+    image = models.ImageField(upload_to=product_image_path, validators=[validate_image_file_size])
     alt_text = models.CharField(max_length=200, blank=True)
     is_primary = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)

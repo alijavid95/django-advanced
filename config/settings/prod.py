@@ -35,3 +35,8 @@ EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@shopsphere.local")
+SERVER_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@shopsphere.local")
+
+# Django emails these addresses a full traceback whenever an unhandled
+# exception reaches the 500 handler. Format: "Name:email,Name:email".
+ADMINS = [tuple(pair.split(":")) for pair in env.list("DJANGO_ADMINS", default=[]) if ":" in pair]

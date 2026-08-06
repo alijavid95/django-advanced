@@ -2,7 +2,9 @@
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
 #
 # Differences from the dev compose file:
-#   - runs gunicorn instead of the Django dev server
+#   - runs gunicorn instead of the Django dev server, behind an nginx reverse
+#     proxy that serves /static/ and /media/ directly (dev's runserver
+#     serves them itself, which is why nginx isn't needed there)
 #   - does not bind-mount the source code (uses what was baked into the image)
 #   - uses config.settings.prod (hardened security settings)
 services:
@@ -11,10 +13,25 @@ services:
       args:
         REQUIREMENTS_FILE: requirements/prod.txt
     command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3
-    volumes: []
+    volumes: !override
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports: !override []
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.prod
       DATABASE_URL: postgres://${POSTGRES_USER:-shopsphere}:${POSTGRES_PASSWORD:-shopsphere}@db:5432/${POSTGRES_DB:-shopsphere}
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_volume:/app/staticfiles:ro
+      - media_volume:/app/media:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - web
     restart: unless-stopped
 
   db:

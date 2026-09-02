@@ -1,0 +1,828 @@
+<title>زرنگار</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Italiana&family=Vazirmatn:wght@200;300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#080A11; --ink2:#0D1018; --ink3:#141824; --ink4:#1C2130;
+  --bone:#E6E2D8; --mute:#8B8F9C; --mute2:#5E6371;
+  --gold:#C6A45C; --gold-lit:#F2E3B4; --gold-deep:#8A6E33;
+  --line:rgba(198,164,92,.16); --line2:rgba(198,164,92,.30);
+  --fa:"Vazirmatn",system-ui,"Segoe UI",sans-serif;
+  --la:"Italiana",Georgia,serif;
+  --nas:"Gulzar","Vazirmatn",serif;
+  --s0:.72rem; --s1:.8rem; --s2:.92rem; --s3:1.02rem; --s4:1.3rem;
+  --s5:1.85rem; --s6:2.7rem; --s7:4.2rem;
+  --pad:clamp(1.15rem,4vw,4.5rem);
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--bone);font-family:var(--fa);font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+.rtl{direction:rtl;text-align:right}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-weight:300;margin:0;text-wrap:balance;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.eyebrow{font-family:var(--la);font-size:var(--s0);letter-spacing:.42em;
+  color:var(--gold);text-transform:uppercase;direction:ltr}
+.kicker{font-size:var(--s0);letter-spacing:.2em;color:var(--mute2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- rate strip ---------- */
+.topbar{position:fixed;top:0;inset-inline:0;z-index:40;background:rgba(8,10,17,.74);
+  backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.rates{border-bottom:1px solid var(--line)}
+.rates__in{display:flex;align-items:center;gap:.35rem 1.6rem;flex-wrap:wrap;
+  padding-block:.5rem;font-size:var(--s0)}
+.rate{display:flex;align-items:baseline;gap:.45rem;white-space:nowrap}
+.rate b{font-weight:400;color:var(--bone)}
+.rate span{color:var(--mute2)}
+.rate i{font-style:normal;font-size:.66rem;letter-spacing:.02em}
+.up{color:#6FBE8F} .dn{color:#C97A72}
+.rates__note{margin-inline-start:auto;color:var(--mute2);font-size:.66rem}
+
+/* ---------- nav ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;padding-block:.95rem}
+.brand{display:flex;align-items:baseline;gap:.7rem}
+.brand__fa{font-family:var(--nas);font-size:1.55rem;line-height:1;color:var(--bone);
+  padding-block:.2em}
+.brand__en{font-family:var(--la);font-size:.72rem;letter-spacing:.36em;
+  color:var(--gold);direction:ltr}
+.menu{display:flex;gap:1.9rem;font-size:var(--s1);color:var(--mute)}
+.menu a{position:relative;padding-block:.25rem;transition:color .5s cubic-bezier(.2,.7,.2,1)}
+.menu a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:right;
+  transition:transform .65s cubic-bezier(.16,.84,.28,1)}
+.menu a:hover{color:var(--bone)}
+.menu a:hover::after{transform:scaleX(1)}
+@media(max-width:820px){.menu{display:none}}
+
+/* ---------- stage ---------- */
+.stage{position:relative;height:340vh}
+.stage__pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.grid{align-items:start}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage__glow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 46% at 50% 44%,rgba(120,140,200,.10),transparent 70%)}
+.hero{position:absolute;inset:0;display:grid;align-content:center;
+  padding:7rem var(--pad) 0;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to left,rgba(8,10,17,.90) 0%,rgba(8,10,17,.62) 30%,
+    rgba(8,10,17,0) 64%)}
+.hero__in{position:relative}
+@media(max-width:900px){
+  .hero{align-content:end;padding-bottom:6.5rem}
+  .hero::before{background:linear-gradient(to top,rgba(8,10,17,.94) 26%,
+    rgba(8,10,17,.55) 52%,rgba(8,10,17,0) 78%)}
+}
+.hero__in{max-width:1180px;margin-inline:auto;width:100%}
+.hero__mark{font-family:var(--nas);font-size:clamp(2.9rem,7.4vw,5.9rem);line-height:1.5;
+  padding-block:.12em;color:var(--bone);
+  text-shadow:0 0 60px rgba(198,164,92,.30),0 0 140px rgba(90,120,200,.16)}
+.hero__lede{margin-top:.9rem;max-width:31ch;font-size:var(--s3);line-height:2.1;
+  color:var(--mute)}
+.hero__cta{margin-top:2.1rem;display:flex;gap:1.6rem;align-items:center;
+  pointer-events:auto;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);padding:.72rem 1.7rem;font-size:var(--s1);
+  color:var(--bone);background:transparent;cursor:pointer;font-family:var(--fa);
+  transition:background .6s cubic-bezier(.2,.7,.2,1),border-color .6s,color .6s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#171203}
+.btn--bare{border-color:transparent;padding-inline:0;color:var(--mute)}
+.btn--bare:hover{background:transparent;color:var(--gold-lit)}
+.cue{position:absolute;inset-inline:0;bottom:1.9rem;display:grid;justify-items:center;
+  gap:.6rem;color:var(--mute2);font-size:var(--s0);pointer-events:none}
+.cue__bar{width:1px;height:52px;background:linear-gradient(var(--gold),transparent)}
+.cue__bar::after{content:"";display:block;width:1px;height:14px;background:var(--gold-lit);
+  animation:drop 2.6s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0}
+  30%{opacity:1}100%{transform:translateY(52px);opacity:0}}
+.veil{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:
+    conic-gradient(from 210deg at 50% 50%,
+      rgba(255,120,90,.55),rgba(255,215,120,.55),rgba(150,255,190,.5),
+      rgba(120,190,255,.55),rgba(190,140,255,.5),rgba(255,120,90,.55)),
+    radial-gradient(38% 38% at 50% 50%,#fff,rgba(255,255,255,0) 72%);
+  mix-blend-mode:screen;filter:blur(14px)}
+.nogl{position:absolute;inset:0;display:none;place-items:center;
+  background:radial-gradient(46% 40% at 50% 44%,#1B2033,var(--ink) 72%)}
+
+/* ---------- passage / girih ---------- */
+[id]{scroll-margin-top:8rem}
+.passage{position:relative;padding-block:clamp(5rem,13vh,9rem) clamp(4rem,9vh,7rem);
+  background:linear-gradient(var(--ink),var(--ink2) 42%,var(--ink))}
+.passage__grid{display:grid;gap:clamp(2.5rem,6vw,5rem);
+  grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center}
+@media(max-width:900px){.passage__grid{grid-template-columns:1fr}}
+.knot{width:100%;max-width:460px;margin-inline:auto;display:block;overflow:visible}
+.knot path,.knot circle{fill:none;stroke:var(--gold);stroke-width:.9;
+  vector-effect:non-scaling-stroke;stroke-linejoin:round;opacity:.9}
+.knot .k-in{stroke:var(--gold-lit);opacity:.75}
+.knot .k-far{stroke:var(--gold-deep);opacity:.55}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  animation:draw 2.6s cubic-bezier(.22,.8,.28,1) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.passage h2{font-size:var(--s6);line-height:1.45}
+.passage p{margin-top:1.3rem;font-size:var(--s3);line-height:2.15;color:var(--mute);
+  max-width:38ch}
+.passage .eyebrow{display:block;margin-bottom:1.5rem}
+
+/* ---------- collections ---------- */
+.cols{padding-block:clamp(4rem,10vh,7rem);border-top:1px solid var(--line)}
+.cols__head{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.cols__head h2{font-size:var(--s5)}
+.cols__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line)}
+@media(max-width:820px){.cols__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);
+  padding:1.8rem 1.4rem 2.2rem;display:grid;gap:.55rem;align-content:start;
+  transition:background .7s cubic-bezier(.2,.7,.2,1)}
+.col:first-child{border-inline-end:1px solid var(--line)}
+.col:hover{background:var(--ink3)}
+.col__no{font-family:var(--la);font-size:var(--s0);letter-spacing:.3em;
+  color:var(--gold);direction:ltr}
+.col__fa{font-size:var(--s4)}
+.col__d{font-size:var(--s1);color:var(--mute2);line-height:1.9}
+
+/* ---------- products ---------- */
+.shop{padding-block:clamp(4rem,10vh,7rem)}
+.shop__head{margin-bottom:2.8rem;display:grid;gap:.9rem}
+.shop__head h2{font-size:var(--s5)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1.4rem,3vw,2.6rem)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.item{display:grid;gap:1rem;cursor:pointer}
+.plate{position:relative;aspect-ratio:4/5;display:grid;place-items:center;
+  background:radial-gradient(72% 60% at 50% 38%,#161B29,#0B0E16 78%);
+  border:1px solid var(--line);overflow:hidden}
+.item--tall .plate{aspect-ratio:4/6.4}
+@media(max-width:560px){.item--tall .plate{aspect-ratio:4/5}}
+.plate svg{width:64%;height:auto;overflow:visible;
+  transition:transform 1.1s cubic-bezier(.16,.84,.28,1)}
+.plate svg *{fill:none;stroke:var(--gold);stroke-width:1.1;
+  vector-effect:non-scaling-stroke;stroke-linecap:round}
+.plate svg .lit{stroke:var(--gold-lit)}
+.plate__sheen{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 38%,rgba(242,227,180,.16) 50%,transparent 62%);
+  transition:opacity .7s ease}
+.item:hover .plate svg{transform:rotate(-7deg) scale(1.06)}
+.item:hover .plate__sheen{opacity:1}
+.item__meta{display:grid;gap:.4rem}
+.item__name{font-size:var(--s3)}
+.item__spec{font-size:var(--s1);color:var(--mute2);line-height:1.85}
+.item__price{font-size:var(--s2);color:var(--gold);margin-top:.15rem}
+.item__price small{color:var(--mute2);font-size:var(--s0)}
+.tag{position:absolute;top:.85rem;inset-inline-start:.85rem;font-size:.64rem;
+  letter-spacing:.16em;color:var(--ink);background:var(--gold);padding:.24rem .6rem}
+
+/* ---------- atelier ---------- */
+.atelier{border-block:1px solid var(--line);padding-block:clamp(3.5rem,9vh,6rem);
+  background:var(--ink2)}
+.atelier__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1.8rem,4vw,3.4rem)}
+@media(max-width:820px){.atelier__grid{grid-template-columns:1fr}}
+.step{display:grid;gap:.7rem;align-content:start}
+.step__n{font-family:var(--la);color:var(--gold);font-size:var(--s0);
+  letter-spacing:.3em;direction:ltr}
+.step h3{font-size:var(--s4)}
+.step p{color:var(--mute);font-size:var(--s2);line-height:2}
+
+/* ---------- footer ---------- */
+.foot{padding-block:clamp(3rem,7vh,5rem) 2.5rem;display:grid;gap:2.6rem}
+.foot__top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+  align-items:flex-end}
+.foot__cols{display:flex;gap:3.2rem;flex-wrap:wrap;font-size:var(--s1)}
+.foot__cols div{display:grid;gap:.7rem;color:var(--mute)}
+.foot__cols b{font-weight:400;color:var(--bone);font-size:var(--s0);
+  letter-spacing:.16em}
+.foot__bar{border-top:1px solid var(--line);padding-top:1.5rem;display:flex;
+  justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--mute2);
+  font-size:var(--s0)}
+.demo{border:1px dashed var(--line2);padding:.85rem 1.15rem;color:var(--mute);
+  font-size:var(--s0);line-height:1.95;max-width:64ch}
+@media(prefers-reduced-motion:reduce){
+  *,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .draw{stroke-dashoffset:0}
+}
+</style>
+
+<div class="rtl">
+
+<header class="topbar">
+<div class="rates">
+  <div class="wrap rates__in">
+    <span class="rate"><span>طلای ۱۸ عیار</span><b class="num">۹٬۸۴۰٬۰۰۰</b><i class="up">▲ ۰٫۸٪</i></span>
+    <span class="rate"><span>مثقال طلا</span><b class="num">۴۲٬۶۳۰٬۰۰۰</b><i class="up">▲ ۰٫۷٪</i></span>
+    <span class="rate"><span>سکه امامی</span><b class="num">۱۰۵٬۲۰۰٬۰۰۰</b><i class="dn">▼ ۰٫۳٪</i></span>
+    <span class="rate"><span>نیم‌سکه</span><b class="num">۵۶٬۹۰۰٬۰۰۰</b><i class="up">▲ ۰٫۴٪</i></span>
+    <span class="rate"><span>انس جهانی</span><b class="num">۴٬۳۱۲</b><i class="dn">▼ ۰٫۲٪</i></span>
+    <span class="rates__note">نرخ‌ها نمونه‌اند — در نسخهٔ نهایی هر ۱۰ دقیقه به‌روز می‌شوند</span>
+  </div>
+</div>
+<nav class="nav wrap">
+  <div class="brand">
+    <span class="brand__fa">زرنگار</span>
+    <span class="brand__en">ZARNEGAR</span>
+  </div>
+  <div class="menu">
+    <a href="#cols">کالکشن‌ها</a>
+    <a href="#shop">گالری</a>
+    <a href="#atelier">ساخت سفارشی</a>
+    <a href="#foot">تماس</a>
+  </div>
+</nav>
+</header>
+
+<section class="stage" id="stage">
+  <div class="stage__pin">
+    <canvas id="gl" aria-label="نمایش سه‌بعدی انگشتر سولیتر"></canvas>
+    <div class="nogl" id="nogl"></div>
+    <div class="stage__glow"></div>
+    <div class="veil" id="veil"></div>
+
+    <div class="hero">
+      <div class="hero__in">
+
+        <h1 class="hero__mark">نور، مهار شده</h1>
+        <p class="hero__lede">
+          هر برلیان ۵۷ وجه دارد؛ هر وجه یک تصمیم است.
+          زرنگار جواهری می‌سازد که نور را نه بازتاب، که روایت می‌کند.
+        </p>
+        <div class="hero__cta">
+          <button class="btn">دیدن کالکشن نور</button>
+          <a class="btn btn--bare" href="#atelier">سفارش ساخت اختصاصی ↖</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue"><span>به داخل نگین اسکرول کنید</span><span class="cue__bar"></span></div>
+  </div>
+</section>
+
+<section class="passage">
+  <div class="wrap passage__grid">
+    <div>
+      <span class="eyebrow">The Girih</span>
+      <h2>آنچه از دل نگین بیرون می‌آید،<br>هندسهٔ ایرانی است.</h2>
+      <p>
+        پرتویی که از میز برلیان می‌گذرد، روی سطح می‌شکند و طرحی می‌سازد
+        که هزار سال پیش، معماران اصفهان روی کاشی بسته بودند: گره ده‌ضلعی.
+        این نقش، امضای هر قطعهٔ زرنگار است — روی قفل زنجیر، پشت نگین‌دان،
+        داخل رکاب. جایی که فقط صاحبش می‌بیند.
+      </p>
+    </div>
+    <svg class="knot" id="knot" viewBox="-130 -130 260 260" role="img"
+         aria-label="نقش گره‌چینی ده‌ضلعی"></svg>
+  </div>
+</section>
+
+<section class="cols" id="cols">
+  <div class="wrap">
+    <div class="cols__head">
+      <div>
+        <span class="eyebrow">Collections</span>
+        <h2 style="margin-top:1rem">چهار خط، چهار زبان</h2>
+      </div>
+      <a class="btn btn--bare" href="#shop">همهٔ قطعات ↖</a>
+    </div>
+    <div class="cols__list">
+      <a class="col" href="#shop"><span class="col__no">I</span><span class="col__fa">نور</span>
+        <span class="col__d">سولیترهای تک‌نگین با تراش برلیان و رکاب کمینه.</span></a>
+      <a class="col" href="#shop"><span class="col__no">II</span><span class="col__fa">گره</span>
+        <span class="col__d">نقوش گره‌چینی، اجرا شده با ظرافت میناکاری معاصر.</span></a>
+      <a class="col" href="#shop"><span class="col__no">III</span><span class="col__fa">مهر</span>
+        <span class="col__d">حلقه‌های ازدواج، جفت‌شده و حکاکی‌شده به خط شما.</span></a>
+      <a class="col" href="#shop"><span class="col__no">IV</span><span class="col__fa">شبانه</span>
+        <span class="col__d">طلای رودیوم‌سیاه با برلیان‌های ریز — برای شب.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop__head">
+      <span class="eyebrow">Gallery</span>
+      <h2>قطعات موجود</h2>
+      <p class="demo">
+        تصاویر این بخش طرح خطی موقت‌اند و جای عکاسی واقعی محصولات را نگه داشته‌اند.
+        قیمت‌ها بر پایهٔ نرخ لحظه‌ای طلا محاسبه می‌شود و با نوار بالای صفحه هم‌گام است.
+      </p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="wrap atelier__grid">
+    <div class="step"><span class="step__n">I</span><h3>گفت‌وگو</h3>
+      <p>در آتلیه می‌نشینیم، سنگ‌ها را در دست می‌گیرید و از چیزی که در ذهن دارید می‌گویید.</p></div>
+    <div class="step"><span class="step__n">II</span><h3>طرح و مدل موم</h3>
+      <p>طرح دوبعدی، سپس مدل موم برای اندازه و حجم. تا وقتی درست نشود، جلو نمی‌رویم.</p></div>
+    <div class="step"><span class="step__n">III</span><h3>ریخته‌گری و نگین‌نشانی</h3>
+      <p>ساخت در کارگاه خودمان، با شناسنامهٔ سنگ و ضمانت مادام‌العمر رکاب.</p></div>
+  </div>
+</section>
+
+<footer class="foot wrap" id="foot">
+  <div class="foot__top">
+    <div class="brand">
+      <span class="brand__fa">زرنگار</span>
+      <span class="brand__en">ZARNEGAR</span>
+    </div>
+    <div class="foot__cols">
+      <div><b>آتلیه</b><span>تهران، خیابان فرشته</span><span>شنبه تا پنجشنبه، ۱۱ تا ۲۰</span></div>
+      <div><b>تماس</b><span>۰۲۱ ۲۲۰۰ ۴۴۵۶</span><span>salam@zarnegar.example</span></div>
+      <div><b>دنبال کنید</b><span>اینستاگرام</span><span>خبرنامهٔ ماهانه</span></div>
+    </div>
+  </div>
+  <div class="foot__bar">
+    <span>© ۱۴۰۵ زرنگار — همهٔ حقوق محفوظ است.</span>
+    <span>نمونهٔ اولیه · نام برند و محتوا موقت است</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+document.documentElement.dir="rtl"; document.documentElement.lang="fa";
+var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- mat4 (column-major) ---------------- */
+function mul(a,b){var o=new Float32Array(16);
+  for(var c=0;c<4;c++)for(var r=0;r<4;r++){var s=0;
+    for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k]; o[c*4+r]=s;} return o;}
+function persp(fovy,asp,n,f){var t=1/Math.tan(fovy/2),o=new Float32Array(16);
+  o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o;}
+function norm(v){var l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l];}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function look(eye,ctr,up){
+  var z=norm(sub(eye,ctr)), x=norm(cross(up,z)), y=cross(z,x);
+  return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0,
+    -dot(x,eye),-dot(y,eye),-dot(z,eye),1]);}
+function rotY(a){var c=Math.cos(a),s=Math.sin(a);
+  return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);}
+function rotX(a){var c=Math.cos(a),s=Math.sin(a);
+  return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);}
+
+/* ---------------- geometry ---------------- */
+function flatten(tris,pivot){
+  var pos=new Float32Array(tris.length*3), nrm=new Float32Array(tris.length*3);
+  for(var i=0;i<tris.length;i+=3){
+    var a=tris[i],b=tris[i+1],c=tris[i+2];
+    var n=norm(cross(sub(b,a),sub(c,a)));
+    var mid=[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3];
+    if(dot(n,sub(mid,pivot))<0) n=[-n[0],-n[1],-n[2]];
+    for(var k=0;k<3;k++){var v=tris[i+k];
+      pos[(i+k)*3]=v[0];pos[(i+k)*3+1]=v[1];pos[(i+k)*3+2]=v[2];
+      nrm[(i+k)*3]=n[0];nrm[(i+k)*3+1]=n[1];nrm[(i+k)*3+2]=n[2];}
+  }
+  return {pos:pos,nrm:nrm,count:tris.length};
+}
+/* round brilliant: table / star / girdle / pavilion / culet, half-step
+   offsets between rings produce the kite-and-triangle facet zigzag */
+function brilliant(N){
+  var R=[{r:0,y:.185,o:0},{r:.515,y:.185,o:0},{r:.800,y:.120,o:.5},
+         {r:1,y:.008,o:0},{r:1,y:-.032,o:0},{r:.615,y:-.430,o:.5},{r:0,y:-.880,o:0}];
+  var P=R.map(function(g){var a=[];for(var i=0;i<N;i++){
+    var t=(i+g.o)/N*Math.PI*2; a.push([Math.cos(t)*g.r,g.y,Math.sin(t)*g.r]);} return a;});
+  var T=[];
+  for(var k=0;k<R.length-1;k++){
+    var A=P[k],B=P[k+1];
+    for(var i=0;i<N;i++){var j=(i+1)%N;
+      if(R[k].r<1e-6){T.push(A[0],B[j],B[i]);}
+      else if(R[k+1].r<1e-6){T.push(A[i],A[j],B[0]);}
+      else{T.push(A[i],A[j],B[i]); T.push(A[j],B[j],B[i]);}}
+  }
+  return flatten(T,[0,-.15,0]);
+}
+function smoothMesh(verts,nrms,idx){
+  var pos=new Float32Array(idx.length*3),nrm=new Float32Array(idx.length*3);
+  for(var i=0;i<idx.length;i++){var v=verts[idx[i]],n=nrms[idx[i]];
+    pos[i*3]=v[0];pos[i*3+1]=v[1];pos[i*3+2]=v[2];
+    nrm[i*3]=n[0];nrm[i*3+1]=n[1];nrm[i*3+2]=n[2];}
+  return {pos:pos,nrm:nrm,count:idx.length};
+}
+/* band: circle in the XY plane so it spins edge-on and flashes */
+function torus(Rm,rt,NA,NB){
+  var V=[],Nn=[],I=[];
+  for(var i=0;i<=NA;i++){var u=i/NA*Math.PI*2,cu=Math.cos(u),su=Math.sin(u);
+    for(var j=0;j<=NB;j++){var v=j/NB*Math.PI*2,cv=Math.cos(v),sv=Math.sin(v);
+      V.push([(Rm+rt*cv)*cu,(Rm+rt*cv)*su,rt*sv]); Nn.push([cv*cu,cv*su,sv]);}}
+  for(i=0;i<NA;i++)for(j=0;j<NB;j++){
+    var a=i*(NB+1)+j,b=a+NB+1; I.push(a,b,a+1, a+1,b,b+1);}
+  return smoothMesh(V,Nn,I);
+}
+function taper(p0,p1,r0,r1,N){
+  var ax=norm(sub(p1,p0));
+  var t=Math.abs(ax[1])>.9?[1,0,0]:[0,1,0];
+  var e1=norm(cross(t,ax)),e2=cross(ax,e1);
+  var V=[],Nn=[],I=[];
+  for(var s=0;s<2;s++){var c=s?p1:p0,r=s?r1:r0;
+    for(var i=0;i<=N;i++){var a=i/N*Math.PI*2,co=Math.cos(a),si=Math.sin(a);
+      var d=[e1[0]*co+e2[0]*si,e1[1]*co+e2[1]*si,e1[2]*co+e2[2]*si];
+      V.push([c[0]+d[0]*r,c[1]+d[1]*r,c[2]+d[2]*r]); Nn.push(d);}}
+  for(i=0;i<N;i++){var a0=i,b0=i+N+1; I.push(a0,b0,a0+1, a0+1,b0,b0+1);}
+  return smoothMesh(V,Nn,I);
+}
+function merge(list){
+  var n=0,i; for(i=0;i<list.length;i++)n+=list[i].count;
+  var pos=new Float32Array(n*3),nrm=new Float32Array(n*3),off=0;
+  for(i=0;i<list.length;i++){pos.set(list[i].pos,off*3);nrm.set(list[i].nrm,off*3);
+    off+=list[i].count;}
+  return {pos:pos,nrm:nrm,count:n};
+}
+
+/* ---------------- gl ---------------- */
+var cv=document.getElementById("gl");
+var gl=cv.getContext("webgl2",{antialias:true,alpha:false,depth:true})
+     ||cv.getContext("webgl",{antialias:true,alpha:false,depth:true});
+if(!gl){ document.getElementById("nogl").style.display="grid"; cv.style.display="none"; }
+
+var ENV=[
+"vec3 envMap(vec3 d){",
+" d=normalize(d);",
+" vec3 base=mix(vec3(0.008,0.011,0.020),vec3(0.052,0.062,0.094),smoothstep(-0.9,0.9,d.y));",
+" float key =pow(max(0.0,dot(d,normalize(vec3( 0.32, 0.86, 0.40)))),90.0);",
+" float key2=pow(max(0.0,dot(d,normalize(vec3(-0.58, 0.62,-0.52)))),34.0);",
+" float rim =pow(max(0.0,dot(d,normalize(vec3(-0.86, 0.06, 0.28)))),16.0);",
+" float warm=pow(max(0.0,dot(d,normalize(vec3( 0.16,-0.90, 0.32)))), 6.0);",
+" float slat=smoothstep(0.62,0.99,sin(d.y*23.0)*0.5+0.5)*smoothstep(0.04,0.46,d.y);",
+" float soft=pow(max(0.0,dot(d,normalize(vec3(0.20,0.95,0.25)))),4.0)*0.62;",
+" vec3 c=base;",
+" c+=key *vec3(9.2,8.9,8.3);",
+" c+=key2*vec3(2.1,2.4,3.3);",
+" c+=rim *vec3(0.42,0.62,1.45);",
+" c+=warm*vec3(1.05,0.60,0.18);",
+" c+=slat*vec3(1.35,1.36,1.45);",
+" c+=soft*vec3(0.80,0.85,1.00);",
+" return c;}"].join("\n");
+
+var VS=[
+"attribute vec3 aPos; attribute vec3 aNrm;",
+"uniform mat4 uProj,uView,uModel;",
+"varying vec3 vN,vW;",
+"void main(){ vec4 w=uModel*vec4(aPos,1.0); vW=w.xyz;",
+" vN=mat3(uModel[0].xyz,uModel[1].xyz,uModel[2].xyz)*aNrm;",
+" gl_Position=uProj*uView*w; }"].join("\n");
+
+var GEM_FS=[
+"precision highp float;","varying vec3 vN,vW;",
+"uniform vec3 uCam,uPiv; uniform float uFire,uExp;",ENV,
+"void main(){",
+" vec3 N=normalize(vN); vec3 V=normalize(vW-uCam);",
+" if(dot(N,V)>0.0) N=-N;",
+" float ct=clamp(dot(-V,N),0.0,1.0);",
+" float F=0.172+0.828*pow(1.0-ct,5.0);",
+" vec3 Rf=reflect(V,N);",
+" float ior=2.418, sp=0.135+uFire*0.17;",
+" vec3 tr=refract(V,N,1.0/(ior-sp));",
+" vec3 tg=refract(V,N,1.0/ ior);",
+" vec3 tb=refract(V,N,1.0/(ior+sp));",
+" vec3 P=normalize(vW-uPiv);",
+" vec3 inner=vec3(",
+"  envMap(tr).r+envMap(reflect(tr,P)).r*0.45,",
+"  envMap(tg).g+envMap(reflect(tg,P)).g*0.45,",
+"  envMap(tb).b+envMap(reflect(tb,P)).b*0.45);",
+" vec3 col=mix(inner,envMap(Rf),F);",
+" col+=pow(max(0.0,dot(Rf,normalize(vec3(0.32,0.86,0.40)))),240.0)*vec3(7.0,6.7,6.2);",
+" col*=uExp;",
+" col=col/(col+vec3(1.0));",
+" gl_FragColor=vec4(pow(col,vec3(0.4545)),1.0);}"].join("\n");
+
+var GOLD_FS=[
+"precision highp float;","varying vec3 vN,vW;",
+"uniform vec3 uCam; uniform float uExp;",ENV,
+"void main(){",
+" vec3 N=normalize(vN); vec3 V=normalize(vW-uCam);",
+" if(dot(N,V)>0.0) N=-N;",
+" float ct=clamp(dot(-V,N),0.0,1.0);",
+" vec3 Rf=reflect(V,N);",
+" float F=0.42+0.58*pow(1.0-ct,4.0);",
+" vec3 gold=vec3(1.00,0.775,0.415);",
+" vec3 col=envMap(Rf)*gold*(0.50+0.50*F);",
+" col+=pow(max(0.0,dot(Rf,normalize(vec3(0.32,0.86,0.40)))),110.0)*vec3(3.4,3.0,2.4);",
+" col*=uExp*0.95;",
+" col=col/(col+vec3(1.0));",
+" gl_FragColor=vec4(pow(col,vec3(0.4545)),1.0);}"].join("\n");
+
+var QUAD_VS=["attribute vec2 aP; varying vec2 vUv;",
+ "void main(){ vUv=aP*0.5+0.5; gl_Position=vec4(aP,0.0,1.0); }"].join("\n");
+var BRIGHT_FS=["precision mediump float; varying vec2 vUv; uniform sampler2D uT;",
+ "void main(){ vec3 c=texture2D(uT,vUv).rgb;",
+ " float l=dot(c,vec3(0.2126,0.7152,0.0722));",
+ " gl_FragColor=vec4(c*smoothstep(0.62,0.95,l),1.0); }"].join("\n");
+var BLUR_FS=["precision mediump float; varying vec2 vUv;",
+ "uniform sampler2D uT; uniform vec2 uDir;",
+ "void main(){ vec3 s=texture2D(uT,vUv).rgb*0.2270;",
+ " s+=texture2D(uT,vUv+uDir*1.3846).rgb*0.3162;",
+ " s+=texture2D(uT,vUv-uDir*1.3846).rgb*0.3162;",
+ " s+=texture2D(uT,vUv+uDir*3.2308).rgb*0.0702;",
+ " s+=texture2D(uT,vUv-uDir*3.2308).rgb*0.0702;",
+ " gl_FragColor=vec4(s,1.0); }"].join("\n");
+var COMP_FS=["precision mediump float; varying vec2 vUv;",
+ "uniform sampler2D uScene,uBloom; uniform float uAmt;",
+ "void main(){ vec3 c=texture2D(uScene,vUv).rgb+texture2D(uBloom,vUv).rgb*uAmt;",
+ " vec2 q=vUv-0.5; float vig=1.0-dot(q,q)*0.78;",
+ " gl_FragColor=vec4(c*vig,1.0); }"].join("\n");
+
+function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s),src);
+  return s;}
+function prog(vs,fs){var p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));
+  return p;}
+function buf(arr){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);return b;}
+function mkMesh(g){return {p:buf(g.pos),n:buf(g.nrm),c:g.count};}
+function bind(pr,m){
+  var ap=gl.getAttribLocation(pr,"aPos"),an=gl.getAttribLocation(pr,"aNrm");
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.enableVertexAttribArray(ap);
+  gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.n);gl.enableVertexAttribArray(an);
+  gl.vertexAttribPointer(an,3,gl.FLOAT,false,0,0);}
+
+/* ---------------- scene ---------------- */
+function trans(x,y,z){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);}
+function scal(s){return new Float32Array([s,0,0,0,0,s,0,0,0,0,s,0,0,0,0,1]);}
+var GS=0.50, GY=1.845, BAND_R=1.30, TILT=0.15;
+
+var gemMesh,goldMesh,pGem,pGold,pBright,pBlur,pComp,quad;
+var fScene,fA,fB,SS=1, W=1,H=1;
+
+if(gl){
+  gemMesh=mkMesh(brilliant(16));
+  var parts=[torus(BAND_R,0.086,128,24)];
+  for(var i=0;i<4;i++){
+    var th=(i/4)*Math.PI*2+Math.PI/4, c=Math.cos(th), s=Math.sin(th);
+    parts.push(taper([c*0.13,1.36,s*0.13],[c*0.495,1.880,s*0.495],0.046,0.022,12));
+  }
+  goldMesh=mkMesh(merge(parts));
+  pGem=prog(VS,GEM_FS); pGold=prog(VS,GOLD_FS);
+  pBright=prog(QUAD_VS,BRIGHT_FS); pBlur=prog(QUAD_VS,BLUR_FS); pComp=prog(QUAD_VS,COMP_FS);
+  quad=buf(new Float32Array([-1,-1, 3,-1, -1,3]));
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+}
+
+function mkFbo(w,h,depth){
+  var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  var f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  var rb=null;
+  if(depth){ rb=gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER,rb);
+    gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  return {t:t,f:f,rb:rb,w:w,h:h};
+}
+function delFbo(o){ if(!o)return; gl.deleteTexture(o.t); gl.deleteFramebuffer(o.f);
+  if(o.rb)gl.deleteRenderbuffer(o.rb); }
+
+function resize(){
+  if(!gl)return;
+  var cw=cv.clientWidth||1, ch=cv.clientHeight||1;
+  var dpr=Math.min(devicePixelRatio||1, 2);
+  W=Math.round(cw*dpr); H=Math.round(ch*dpr);
+  if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
+  /* supersample when the device pixel ratio is low, so facet edges stay clean */
+  SS = dpr<1.75 ? 1.5 : 1.0;
+  var sw=Math.round(W*SS), sh=Math.round(H*SS);
+  var px=sw*sh; if(px>4.6e6){ var k=Math.sqrt(4.6e6/px); sw=Math.round(sw*k); sh=Math.round(sh*k); }
+  delFbo(fScene); delFbo(fA); delFbo(fB);
+  fScene=mkFbo(sw,sh,true);
+  fA=mkFbo(Math.max(2,sw>>2),Math.max(2,sh>>2),false);
+  fB=mkFbo(Math.max(2,sw>>2),Math.max(2,sh>>2),false);
+}
+
+function drawQuad(pr){
+  var a=gl.getAttribLocation(pr,"aP");
+  gl.bindBuffer(gl.ARRAY_BUFFER,quad); gl.enableVertexAttribArray(a);
+  gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function bez(a,b,c,t){var u=1-t;return [
+  u*u*a[0]+2*u*t*b[0]+t*t*c[0], u*u*a[1]+2*u*t*b[1]+t*t*c[1], u*u*a[2]+2*u*t*b[2]+t*t*c[2]];}
+function sstep(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+function lerp(a,b,t){return a+(b-a)*t;}
+
+/* ---------------- scroll narrative ---------------- */
+var stage=document.getElementById("stage"), hero=document.querySelector(".hero"),
+    heroIn=document.querySelector(".hero__in"),
+    cue=document.querySelector(".cue"), veil=document.getElementById("veil");
+var p=0, pT=0, spin=0, mx=0, my=0, tmx=0, tmy=0, last=performance.now(), live=true;
+
+addEventListener("pointermove",function(e){
+  tmx=(e.clientX/innerWidth-0.5)*2; tmy=(e.clientY/innerHeight-0.5)*2;},{passive:true});
+if(stage&&"IntersectionObserver" in window){
+  new IntersectionObserver(function(en){ live=en[0].isIntersecting; })
+    .observe(stage);
+}
+function readScroll(){
+  var r=stage.getBoundingClientRect();
+  var total=Math.max(1, stage.offsetHeight-innerHeight);
+  pT=Math.min(1,Math.max(0,(-r.top)/total));
+}
+addEventListener("scroll",readScroll,{passive:true});
+addEventListener("resize",function(){resize();readScroll();},{passive:true});
+
+function frame(now){
+  requestAnimationFrame(frame);
+  var dt=Math.min(0.05,(now-last)/1000); last=now;
+  p += (pT-p)*Math.min(1,dt*7.5);
+  mx += (tmx-mx)*Math.min(1,dt*3.2); my += (tmy-my)*Math.min(1,dt*3.2);
+
+  var z=sstep(0.28,0.88,p);
+  /* copy clears out as the camera commits to the stone */
+  var fade=1-sstep(0.04,0.30,p);
+  if(hero) hero.style.opacity=fade;
+  if(heroIn) heroIn.style.transform="translateY("+(-34*(1-fade))+"px)";
+  if(cue) cue.style.opacity=1-sstep(0.0,0.12,p);
+  var vo=sstep(0.72,0.90,p)*(1-sstep(0.90,1.0,p));
+  if(veil){ veil.style.opacity=vo;
+    veil.style.transform="scale("+lerp(0.35,2.6,sstep(0.72,1.0,p))+")";
+    veil.style.filter="blur("+lerp(30,4,sstep(0.72,0.92,p))+"px)"; }
+  cv.style.opacity=1-sstep(0.90,1.0,p);
+
+  if(!gl||!live) return;
+  if(!RM) spin += dt*0.24*(1-z*0.9);
+
+  var narrow=cv.clientWidth<900;
+  var sx=lerp(narrow?0:-1.55, 0, Math.pow(z,0.55));
+  /* the rig is tilted, so the table sits off the Y axis - aim at where it
+     really is, otherwise the stone drifts out of frame during the dive */
+  var TC=Math.cos(TILT), TS=Math.sin(TILT), TY=GY+0.185*GS;
+  var table=[sx, TY*TC, -TY*TS];
+  var eye=bez([0,narrow?0.95:1.05,narrow?9.2:7.9],[0,3.00,5.00],
+              [0,TY*TC+TC*0.36,-TY*TS-TS*0.36],z);
+  var par=(1-z)*0.55;
+  eye=[eye[0]+mx*par, eye[1]-my*par*0.6, eye[2]];
+  var tz=Math.pow(z,0.5);
+  var ctr=[table[0]*tz, lerp(narrow?0.85:0.32,table[1],tz), table[2]*tz];
+  var fov=lerp(lerp(32,25,sstep(0,0.82,z)), 64, sstep(0.82,1,z))*Math.PI/180;
+  var proj=persp(fov, W/H, 0.05, 40);
+  var view=look(eye,ctr,[0,1,0]);
+  var A=mul(trans(sx,0,0),mul(rotX(-TILT),rotY(spin)));
+  var mGem=mul(A,mul(trans(0,GY,0),scal(GS)));
+  var piv=[sx, GY*TC, -GY*TS];
+  var exp=lerp(1.0,1.65,z), fire=z;
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fScene.f);
+  gl.viewport(0,0,fScene.w,fScene.h);
+  gl.clearColor(0.031,0.039,0.066,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+
+  gl.useProgram(pGold); bind(pGold,goldMesh);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pGold,"uProj"),false,proj);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pGold,"uView"),false,view);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pGold,"uModel"),false,A);
+  gl.uniform3f(gl.getUniformLocation(pGold,"uCam"),eye[0],eye[1],eye[2]);
+  gl.uniform1f(gl.getUniformLocation(pGold,"uExp"),exp);
+  gl.drawArrays(gl.TRIANGLES,0,goldMesh.c);
+
+  gl.useProgram(pGem); bind(pGem,gemMesh);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pGem,"uProj"),false,proj);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pGem,"uView"),false,view);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pGem,"uModel"),false,mGem);
+  gl.uniform3f(gl.getUniformLocation(pGem,"uCam"),eye[0],eye[1],eye[2]);
+  gl.uniform3f(gl.getUniformLocation(pGem,"uPiv"),piv[0],piv[1],piv[2]);
+  gl.uniform1f(gl.getUniformLocation(pGem,"uExp"),exp);
+  gl.uniform1f(gl.getUniformLocation(pGem,"uFire"),fire);
+  gl.drawArrays(gl.TRIANGLES,0,gemMesh.c);
+
+  gl.disable(gl.DEPTH_TEST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fA.f); gl.viewport(0,0,fA.w,fA.h);
+  gl.useProgram(pBright); gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,fScene.t);
+  gl.uniform1i(gl.getUniformLocation(pBright,"uT"),0); drawQuad(pBright);
+
+  gl.useProgram(pBlur); gl.uniform1i(gl.getUniformLocation(pBlur,"uT"),0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fB.f); gl.viewport(0,0,fB.w,fB.h);
+  gl.bindTexture(gl.TEXTURE_2D,fA.t);
+  gl.uniform2f(gl.getUniformLocation(pBlur,"uDir"),1/fA.w,0); drawQuad(pBlur);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fA.f); gl.viewport(0,0,fA.w,fA.h);
+  gl.bindTexture(gl.TEXTURE_2D,fB.t);
+  gl.uniform2f(gl.getUniformLocation(pBlur,"uDir"),0,1/fB.h); drawQuad(pBlur);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,W,H);
+  gl.useProgram(pComp);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,fScene.t);
+  gl.uniform1i(gl.getUniformLocation(pComp,"uScene"),0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,fA.t);
+  gl.uniform1i(gl.getUniformLocation(pComp,"uBloom"),1);
+  gl.uniform1f(gl.getUniformLocation(pComp,"uAmt"),lerp(0.85,1.6,z));
+  drawQuad(pComp);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.enable(gl.DEPTH_TEST);
+}
+if(gl){ resize(); readScroll(); requestAnimationFrame(frame); }
+
+/* ---------------- girih: decagonal rosette, generated ---------------- */
+(function(){
+  var svg=document.getElementById("knot"); if(!svg)return;
+  var NS="http://www.w3.org/2000/svg", ROT=-Math.PI/2;
+  function starPaths(n,R,step){
+    var seen=[],out=[],i; for(i=0;i<n;i++)seen.push(false);
+    for(var s=0;s<n;s++){
+      if(seen[s])continue;
+      var d="",k=s,first=true;
+      do{ seen[k]=true;
+        var a=ROT+k/n*Math.PI*2;
+        d+=(first?"M":"L")+(Math.cos(a)*R).toFixed(2)+","+(Math.sin(a)*R).toFixed(2);
+        first=false; k=(k+step)%n;
+      }while(k!==s);
+      out.push(d+"Z");
+    }
+    return out;
+  }
+  /* {10/3} is the classic girih rosette; {10/2} lays two pentagons beneath it */
+  var layers=[
+    {n:72,R:121,s:1,c:"k-far",d:0},
+    {n:10,R:110,s:1,c:"",     d:.15},
+    {n:10,R:110,s:2,c:"k-far",d:.45},
+    {n:10,R:110,s:3,c:"k-in", d:.30},
+    {n:10,R: 44,s:1,c:"",     d:.75},
+    {n:10,R: 44,s:3,c:"k-in", d:.85}
+  ];
+  var els=[];
+  layers.forEach(function(L){
+    starPaths(L.n,L.R,L.s).forEach(function(d){
+      var el=document.createElementNS(NS,"path");
+      el.setAttribute("d",d); if(L.c) el.setAttribute("class",L.c);
+      el.style.setProperty("--d",L.d+"s"); svg.appendChild(el); els.push(el);
+    });
+  });
+  /* resting state is the finished pattern; the draw replays it on first view */
+  if(!RM && "IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return;
+      els.forEach(function(el){
+        el.style.setProperty("--len", el.getTotalLength().toFixed(1));
+        el.classList.add("draw");
+      });
+      io.disconnect();
+    },{threshold:.25});
+    io.observe(svg);
+  }
+})();
+
+/* ---------------- gallery ---------------- */
+(function(){
+  var g=document.getElementById("grid"); if(!g)return;
+  var art={
+    ring:'<circle cx="50" cy="86" r="27"/><circle cx="50" cy="86" r="22"/>'+
+      '<path class="lit" d="M34,46 L43,35 L57,35 L66,46 L50,72 Z"/>'+
+      '<path class="lit" d="M34,46 L66,46 M43,35 L50,46 M57,35 L50,46 M34,46 L50,72 M66,46 L50,72"/>'+
+      '<path d="M37,51 L42,61 M63,51 L58,61"/>',
+    neck:'<path d="M14,22 C14,84 86,84 86,22"/><circle cx="50" cy="66" r="2.6"/>'+
+      '<path class="lit" d="M43,72 L50,64 L57,72 L50,90 Z"/>'+
+      '<path class="lit" d="M43,72 L57,72"/>',
+    set:'<path d="M20,26 C20,62 80,62 80,26"/>'+
+      '<path class="lit" d="M44,56 L50,49 L56,56 L50,68 Z"/>'+
+      '<circle cx="26" cy="92" r="9"/><path class="lit" d="M26,101 L30,109 L22,109 Z"/>'+
+      '<circle cx="74" cy="92" r="9"/><path class="lit" d="M74,101 L78,109 L70,109 Z"/>',
+    brac:'<ellipse cx="50" cy="62" rx="34" ry="25"/><ellipse cx="50" cy="62" rx="28" ry="19"/>'+
+      '<path class="lit" d="M50,37 L55,44 L50,51 L45,44 Z"/>'+
+      '<path d="M22,55 L26,62 M78,55 L74,62"/>',
+    pair:'<circle cx="38" cy="62" r="26"/><circle cx="38" cy="62" r="21"/>'+
+      '<circle cx="65" cy="70" r="22"/><circle cx="65" cy="70" r="17"/>'+
+      '<path class="lit" d="M38,36 L42,42 L38,48 L34,42 Z"/>',
+    ear:'<path d="M50,26 C36,26 34,45 50,45 C62,45 64,32 56,30"/>'+
+      '<path d="M50,45 L50,49"/>'+
+      '<path class="lit" d="M42,59 L50,49 L58,59 L50,84 Z"/>'+
+      '<path class="lit" d="M42,59 L58,59 M50,49 L50,84"/>'
+  };
+  var items=[
+    {a:"ring",n:"انگشتر سولیتر «شبنم»",s:"برلیان ۰٫۷۵ قیراط · رنگ F · طلای سفید ۱۸ عیار",
+     p:"۴۸۲٬۰۰۰٬۰۰۰",t:"کالکشن نور"},
+    {a:"neck",n:"گردنبند «هلال»",s:"طلای زرد ۱۸ عیار · ۴٫۲۰ گرم · زنجیر ونیزی",p:"۴۶٬۳۰۰٬۰۰۰"},
+    {a:"set", n:"نیم‌ست «نگارین»",s:"طلا و برلیان · ۱۱٫۶ گرم · نقش گره ده‌ضلعی",
+     p:"۱۳۸٬۹۰۰٬۰۰۰",t:"کالکشن گره"},
+    {a:"brac",n:"دستبند «تندیس»",s:"رزگلد ۱۸ عیار · ۸٫۹ گرم · قفل جعبه‌ای",p:"۹۸٬۱۰۰٬۰۰۰"},
+    {a:"pair",n:"حلقهٔ جفت «پیوند»",s:"طلای سفید ۱۸ عیار · ۹٫۴ گرم · حکاکی دست‌نویس",
+     p:"۱۰۳٬۶۰۰٬۰۰۰",t:"کالکشن مهر"},
+    {a:"ear", n:"گوشوارهٔ «قطره»",s:"برلیان ۰٫۲۲ قیراط · طلای سفید ۱۸ عیار",p:"۷۴٬۵۰۰٬۰۰۰"}
+  ];
+  g.innerHTML=items.map(function(it){
+    return '<article class="item" tabindex="0">'+
+      '<div class="plate">'+(it.t?'<span class="tag">'+it.t+'</span>':'')+
+        '<svg viewBox="0 0 100 125" aria-hidden="true">'+art[it.a]+'</svg>'+
+        '<span class="plate__sheen"></span></div>'+
+      '<div class="item__meta"><h3 class="item__name">'+it.n+'</h3>'+
+      '<p class="item__spec">'+it.s+'</p>'+
+      '<p class="item__price num">'+it.p+' <small>تومان</small></p></div></article>';
+  }).join("");
+})();
+
+})();
+</script>

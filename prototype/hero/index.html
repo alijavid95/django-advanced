@@ -16,6 +16,7 @@
   --s0:.72rem; --s1:.8rem; --s2:.92rem; --s3:1.02rem; --s4:1.3rem;
   --s5:1.85rem; --s6:2.7rem; --s7:4.2rem;
   --pad:clamp(1.15rem,4vw,4.5rem);
+  --r-lg:26px; --r-md:16px; --r-sm:12px; --r-pill:999px;
 }
 *{box-sizing:border-box}
 body{background:var(--ink);color:var(--bone);font-family:var(--fa);font-weight:300;
@@ -44,13 +45,18 @@ p{margin:0}
 .rate i{font-style:normal;font-size:.66rem;letter-spacing:.02em}
 .up{color:#6FBE8F} .dn{color:#C97A72}
 .rates__note{margin-inline-start:auto;color:var(--mute2);font-size:.66rem}
+@media(max-width:820px){
+  .rates__in{flex-wrap:nowrap;overflow-x:auto;gap:1.15rem;scrollbar-width:none}
+  .rates__in::-webkit-scrollbar{display:none}
+  .rates__note{margin-inline-start:.6rem;white-space:nowrap}
+}
 
 /* ---------- nav ---------- */
 .nav{display:flex;align-items:center;justify-content:space-between;
   gap:2rem;padding-block:.95rem}
-.brand{display:flex;align-items:baseline;gap:.7rem}
-.brand__fa{font-family:var(--dis);font-weight:600;font-size:1.5rem;line-height:1;
-  color:var(--bone);letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand__fa{font-family:var(--nas);font-weight:400;font-size:1.8rem;line-height:1;
+  color:var(--bone);padding-block:.16em .34em}
 .brand__en{font-family:var(--la);font-size:.72rem;letter-spacing:.36em;
   color:var(--gold);direction:ltr}
 .menu{display:flex;gap:1.9rem;font-size:var(--s1);color:var(--mute)}
@@ -60,7 +66,23 @@ p{margin:0}
   transition:transform .65s cubic-bezier(.16,.84,.28,1)}
 .menu a:hover{color:var(--bone)}
 .menu a:hover::after{transform:scaleX(1)}
-@media(max-width:820px){.menu{display:none}}
+.burger{display:none;width:46px;height:46px;border-radius:14px;z-index:70;
+  background:var(--ink3);border:1px solid var(--line2);cursor:pointer;
+  place-content:center;justify-items:center;gap:5px;padding:0}
+.burger span{display:block;width:19px;height:1.5px;background:var(--bone);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:820px){
+  .burger{display:grid}
+  .menu{position:fixed;inset:0;z-index:60;background:rgba(8,10,17,.97);
+    backdrop-filter:blur(22px);display:grid;align-content:center;justify-items:center;
+    gap:2rem;font-family:var(--dis);font-size:1.9rem;color:var(--bone);
+    opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
+  .menu.open{opacity:1;pointer-events:auto}
+  .menu a::after{inset-inline:-6px}
+}
 
 /* ---------- stage ---------- */
 .stage{position:relative;height:340vh}
@@ -75,11 +97,6 @@ p{margin:0}
   background:linear-gradient(to left,rgba(8,10,17,.90) 0%,rgba(8,10,17,.62) 30%,
     rgba(8,10,17,0) 64%)}
 .hero__in{position:relative}
-@media(max-width:900px){
-  .hero{align-content:end;padding-bottom:6.5rem}
-  .hero::before{background:linear-gradient(to top,rgba(8,10,17,.94) 26%,
-    rgba(8,10,17,.55) 52%,rgba(8,10,17,0) 78%)}
-}
 .hero__in{max-width:1180px;margin-inline:auto;width:100%}
 .hero__mark{font-family:var(--nas);font-weight:400;
   font-size:clamp(2.6rem,6.6vw,5.2rem);line-height:1.75;
@@ -91,7 +108,8 @@ p{margin:0}
   color:var(--mute)}
 .hero__cta{margin-top:2.1rem;display:flex;gap:1.6rem;align-items:center;
   pointer-events:auto;flex-wrap:wrap}
-.btn{border:1px solid var(--line2);padding:.72rem 1.7rem;font-size:var(--s1);
+.btn{border:1px solid var(--line2);border-radius:var(--r-pill);
+  padding:.78rem 1.9rem;font-size:var(--s1);
   color:var(--bone);background:transparent;cursor:pointer;font-family:var(--fa);
   transition:background .6s cubic-bezier(.2,.7,.2,1),border-color .6s,color .6s}
 .btn:hover{background:var(--gold);border-color:var(--gold);color:#171203}
@@ -113,6 +131,13 @@ p{margin:0}
   mix-blend-mode:screen;filter:blur(14px)}
 .nogl{position:absolute;inset:0;display:none;place-items:center;
   background:radial-gradient(46% 40% at 50% 44%,#1B2033,var(--ink) 72%)}
+@media(max-width:900px){
+  .hero{align-content:end;padding-bottom:3.2rem}
+  .hero::before{background:linear-gradient(to top,var(--ink) 4%,rgba(8,10,17,.97) 30%,
+    rgba(8,10,17,.74) 52%,rgba(8,10,17,0) 82%)}
+  .hero__lede{max-width:none}
+  .cue{display:none}
+}
 
 /* ---------- passage / girih ---------- */
 [id]{scroll-margin-top:8rem}
@@ -140,13 +165,13 @@ p{margin:0}
   gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
 .cols__head h2{font-size:2.15rem}
 .cols__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  border-top:1px solid var(--line)}
+  gap:clamp(.8rem,1.6vw,1.15rem)}
 @media(max-width:820px){.cols__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.col{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);
-  padding:1.8rem 1.4rem 2.2rem;display:grid;gap:.55rem;align-content:start;
-  transition:background .7s cubic-bezier(.2,.7,.2,1)}
-.col:first-child{border-inline-end:1px solid var(--line)}
-.col:hover{background:var(--ink3)}
+.col{border:1px solid var(--line);border-radius:var(--r-md);background:var(--ink2);
+  padding:1.7rem 1.4rem 1.9rem;display:grid;gap:.55rem;align-content:start;
+  transition:background .7s cubic-bezier(.2,.7,.2,1),
+    border-color .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.16,.84,.28,1)}
+.col:hover{background:var(--ink3);border-color:var(--line2);transform:translateY(-4px)}
 .col__no{font-family:var(--la);font-size:var(--s0);letter-spacing:.3em;
   color:var(--gold);direction:ltr}
 .col__fa{font-family:var(--dis);font-size:1.55rem;line-height:1.3}
@@ -157,15 +182,20 @@ p{margin:0}
 .shop__head{margin-bottom:2.8rem;display:grid;gap:.9rem}
 .shop__head h2{font-size:2.15rem}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(1.4rem,3vw,2.6rem)}
+  gap:clamp(1rem,2.2vw,1.7rem)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
-.item{display:grid;gap:1rem;cursor:pointer}
-.plate{position:relative;aspect-ratio:4/5;display:grid;place-items:center;
-  background:radial-gradient(72% 60% at 50% 38%,#161B29,#0B0E16 78%);
-  border:1px solid var(--line);overflow:hidden}
-.item--tall .plate{aspect-ratio:4/6.4}
-@media(max-width:560px){.item--tall .plate{aspect-ratio:4/5}}
+.item{display:grid;grid-template-rows:auto 1fr;gap:1.05rem;cursor:pointer;
+  background:var(--ink2);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:.6rem .6rem 1.3rem;
+  transition:border-color .7s cubic-bezier(.2,.7,.2,1),
+    background .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.16,.84,.28,1)}
+.item:hover,.item:focus-visible{border-color:var(--line2);background:var(--ink3);
+  transform:translateY(-5px)}
+/* inner radius sits inside the outer one by exactly the padding */
+.plate{position:relative;aspect-ratio:4/4.4;display:grid;place-items:center;
+  background:radial-gradient(72% 60% at 50% 34%,#1A2031,#0A0D15 80%);
+  border-radius:calc(var(--r-lg) - .6rem);overflow:hidden}
 .plate svg{width:64%;height:auto;overflow:visible;
   transition:transform 1.1s cubic-bezier(.16,.84,.28,1)}
 .plate svg *{fill:none;stroke:var(--gold);stroke-width:1.1;
@@ -176,13 +206,28 @@ p{margin:0}
   transition:opacity .7s ease}
 .item:hover .plate svg{transform:rotate(-7deg) scale(1.06)}
 .item:hover .plate__sheen{opacity:1}
-.item__meta{display:grid;gap:.4rem}
+.plate__foot{position:absolute;inset-inline:0;bottom:0;padding:2.6rem .95rem .85rem;
+  display:flex;align-items:center;gap:.5rem;font-size:var(--s0);color:var(--bone);
+  background:linear-gradient(to top,rgba(6,8,13,.92),rgba(6,8,13,0))}
+.dot{width:7px;height:7px;border-radius:50%;background:#6FBE8F;flex:none;
+  box-shadow:0 0 0 3px rgba(111,190,143,.16)}
+.dot--made{background:var(--gold);box-shadow:0 0 0 3px rgba(198,164,92,.18)}
+.item__meta{display:flex;flex-direction:column;gap:.45rem;padding-inline:.7rem;height:100%}
 .item__name{font-size:1.24rem}
 .item__spec{font-size:var(--s1);color:var(--mute2);line-height:1.85}
-.item__price{font-size:var(--s2);color:var(--gold);margin-top:.15rem}
+.item__rule{margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
+.item__row{display:flex;align-items:center;justify-content:space-between;
+  gap:.8rem;flex-wrap:wrap;padding-top:.9rem}
+.item__price{font-size:var(--s2);color:var(--gold)}
 .item__price small{color:var(--mute2);font-size:var(--s0)}
+.item__cta{border:1px solid var(--line2);border-radius:var(--r-pill);background:transparent;
+  color:var(--bone);font-family:var(--fa);font-size:var(--s0);padding:.5rem 1.1rem;
+  cursor:pointer;white-space:nowrap;
+  transition:background .55s cubic-bezier(.2,.7,.2,1),color .55s,border-color .55s}
+.item:hover .item__cta{background:var(--gold);border-color:var(--gold);color:#171203}
 .tag{position:absolute;top:.85rem;inset-inline-start:.85rem;font-size:.64rem;
-  letter-spacing:.16em;color:var(--ink);background:var(--gold);padding:.24rem .6rem}
+  letter-spacing:.14em;color:var(--ink);background:var(--gold);
+  border-radius:var(--r-pill);padding:.32rem .8rem}
 
 /* ---------- atelier ---------- */
 .atelier{border-block:1px solid var(--line);padding-block:clamp(3.5rem,9vh,6rem);
@@ -207,7 +252,7 @@ p{margin:0}
 .foot__bar{border-top:1px solid var(--line);padding-top:1.5rem;display:flex;
   justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--mute2);
   font-size:var(--s0)}
-.demo{border:1px dashed var(--line2);padding:.85rem 1.15rem;color:var(--mute);
+.demo{border:1px dashed var(--line2);border-radius:var(--r-md);padding:1rem 1.3rem;color:var(--mute);
   font-size:var(--s0);line-height:1.95;max-width:64ch}
 @media(prefers-reduced-motion:reduce){
   *,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -233,7 +278,10 @@ p{margin:0}
     <span class="brand__fa">زرتن</span>
     <span class="brand__en">ZARTAN</span>
   </div>
-  <div class="menu">
+  <button class="burger" id="burger" type="button" aria-label="منو" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="menu" id="menu">
     <a href="#cols">کالکشن‌ها</a>
     <a href="#shop">گالری</a>
     <a href="#atelier">ساخت سفارشی</a>
@@ -673,12 +721,12 @@ function frame(now){
      really is, otherwise the stone drifts out of frame during the dive */
   var TC=Math.cos(TILT), TS=Math.sin(TILT), TY=GY+0.185*GS;
   var table=[sx, TY*TC, -TY*TS];
-  var eye=bez([0,narrow?0.95:1.05,narrow?9.4:8.2],[0,3.00,5.00],
+  var eye=bez([0,narrow?0.40:1.05,narrow?11.5:8.2],[0,3.00,5.00],
               [0,TY*TC+TC*0.36,-TY*TS-TS*0.36],z);
   var par=(1-z)*0.55;
   eye=[eye[0]+mx*par, eye[1]-my*par*0.6, eye[2]];
   var tz=Math.pow(z,0.5);
-  var ctr=[table[0]*tz, lerp(narrow?1.05:0.60,table[1],tz), table[2]*tz];
+  var ctr=[table[0]*tz, lerp(narrow?-0.10:0.60,table[1],tz), table[2]*tz];
   var fov=lerp(lerp(32,25,sstep(0,0.82,z)), 64, sstep(0.82,1,z))*Math.PI/180;
   var proj=persp(fov, W/H, 0.05, 40);
   var view=look(eye,ctr,[0,1,0]);
@@ -735,6 +783,21 @@ function frame(now){
   gl.enable(gl.DEPTH_TEST);
 }
 if(gl){ resize(); readScroll(); requestAnimationFrame(frame); }
+
+/* ---------------- mobile menu ---------------- */
+(function(){
+  var b=document.getElementById("burger"), m=document.getElementById("menu");
+  if(!b||!m)return;
+  function set(open){
+    b.setAttribute("aria-expanded",open?"true":"false");
+    m.classList.toggle("open",open);
+    document.documentElement.style.overflow=open?"hidden":"";
+  }
+  b.addEventListener("click",function(){
+    set(b.getAttribute("aria-expanded")!=="true"); });
+  m.addEventListener("click",function(e){ if(e.target.tagName==="A") set(false); });
+  addEventListener("keydown",function(e){ if(e.key==="Escape") set(false); });
+})();
 
 /* ---------------- girih: decagonal rosette, generated ---------------- */
 (function(){
@@ -813,23 +876,35 @@ if(gl){ resize(); readScroll(); requestAnimationFrame(frame); }
   };
   var items=[
     {a:"ring",n:"انگشتر سولیتر «شبنم»",s:"برلیان ۰٫۷۵ قیراط · رنگ F · طلای سفید ۱۸ عیار",
-     p:"۴۸۲٬۰۰۰٬۰۰۰",t:"کالکشن نور"},
-    {a:"neck",n:"گردنبند «هلال»",s:"طلای زرد ۱۸ عیار · ۴٫۲۰ گرم · زنجیر ونیزی",p:"۴۶٬۳۰۰٬۰۰۰"},
+     p:"۴۸۲٬۰۰۰٬۰۰۰",t:"کالکشن نور",av:"موجود در آتلیه"},
+    {a:"neck",n:"گردنبند «هلال»",s:"طلای زرد ۱۸ عیار · ۴٫۲۰ گرم · زنجیر ونیزی",
+     p:"۴۶٬۳۰۰٬۰۰۰",av:"موجود در آتلیه"},
     {a:"set", n:"نیم‌ست «نگارین»",s:"طلا و برلیان · ۱۱٫۶ گرم · نقش گره ده‌ضلعی",
-     p:"۱۳۸٬۹۰۰٬۰۰۰",t:"کالکشن گره"},
-    {a:"brac",n:"دستبند «تندیس»",s:"رزگلد ۱۸ عیار · ۸٫۹ گرم · قفل جعبه‌ای",p:"۹۸٬۱۰۰٬۰۰۰"},
+     p:"۱۳۸٬۹۰۰٬۰۰۰",t:"کالکشن گره",av:"ساخت به سفارش · ۳ هفته",made:1},
+    {a:"brac",n:"دستبند «تندیس»",s:"رزگلد ۱۸ عیار · ۸٫۹ گرم · قفل جعبه‌ای",
+     p:"۹۸٬۱۰۰٬۰۰۰",av:"موجود در آتلیه"},
     {a:"pair",n:"حلقهٔ جفت «پیوند»",s:"طلای سفید ۱۸ عیار · ۹٫۴ گرم · حکاکی دست‌نویس",
-     p:"۱۰۳٬۶۰۰٬۰۰۰",t:"کالکشن مهر"},
-    {a:"ear", n:"گوشوارهٔ «قطره»",s:"برلیان ۰٫۲۲ قیراط · طلای سفید ۱۸ عیار",p:"۷۴٬۵۰۰٬۰۰۰"}
+     p:"۱۰۳٬۶۰۰٬۰۰۰",t:"کالکشن مهر",av:"ساخت به سفارش · ۴ هفته",made:1},
+    {a:"ear", n:"گوشوارهٔ «قطره»",s:"برلیان ۰٫۲۲ قیراط · طلای سفید ۱۸ عیار",
+     p:"۷۴٬۵۰۰٬۰۰۰",av:"موجود در آتلیه"}
   ];
   g.innerHTML=items.map(function(it){
     return '<article class="item" tabindex="0">'+
       '<div class="plate">'+(it.t?'<span class="tag">'+it.t+'</span>':'')+
         '<svg viewBox="0 0 100 125" aria-hidden="true">'+art[it.a]+'</svg>'+
-        '<span class="plate__sheen"></span></div>'+
-      '<div class="item__meta"><h3 class="item__name">'+it.n+'</h3>'+
-      '<p class="item__spec">'+it.s+'</p>'+
-      '<p class="item__price num">'+it.p+' <small>تومان</small></p></div></article>';
+        '<span class="plate__sheen"></span>'+
+        '<div class="plate__foot"><span class="dot'+(it.made?' dot--made':'')+'"></span>'+
+          it.av+'</div>'+
+      '</div>'+
+      '<div class="item__meta">'+
+        '<h3 class="item__name">'+it.n+'</h3>'+
+        '<p class="item__spec">'+it.s+'</p>'+
+        '<div class="item__rule"></div>'+
+        '<div class="item__row">'+
+          '<p class="item__price num">'+it.p+' <small>تومان</small></p>'+
+          '<button class="item__cta" type="button">استعلام قیمت</button>'+
+        '</div>'+
+      '</div></article>';
   }).join("");
 })();
 
